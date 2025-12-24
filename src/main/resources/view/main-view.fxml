@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.MenuController"
+      spacing="10">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- ===== AJOUT PLAT ===== -->
+    <HBox spacing="5">
+        <children>
+            <Label text="Nom du plat:"/>
+            <TextField fx:id="txtNom" prefWidth="120"/>
+
+            <Label text="Prix:"/>
+            <TextField fx:id="txtPrix" prefWidth="80"/>
+
+            <Label text="Catégorie:"/>
+            <ComboBox fx:id="comboCategorie" prefWidth="150"/>
+
+            <Button text="Ajouter" onAction="#handleAjouterPlat"/>
+        </children>
+    </HBox>
+
+    <!-- ===== FILTRAGE ===== -->
+    <HBox spacing="5">
+        <children>
+            <Label text="Filtrer par catégorie:"/>
+            <ComboBox fx:id="comboFiltreCategorie" prefWidth="150"/>
+
+            <Button text="Afficher"
+                    onAction="#handleFiltrerParCategorie"/>
+            <Button text="Tout afficher"
+                    onAction="#handleAfficherTout"/>
+        </children>
+    </HBox>
+
+    <!-- ===== TABLE PLATS ===== -->
+    <TableView fx:id="tablePlats" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colNom" text="Nom" prefWidth="150"/>
+            <TableColumn fx:id="colPrix" text="Prix" prefWidth="80"/>
+            <TableColumn fx:id="colCategorie" text="Catégorie" prefWidth="150"/>
+        </columns>
+    </TableView>
+
+</VBox>

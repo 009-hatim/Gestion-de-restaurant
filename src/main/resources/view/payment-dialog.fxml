@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.PaymentController"
+      spacing="12"
+      style="-fx-padding: 18;
+             -fx-background-color: linear-gradient(to bottom, #f5f7fa, #c3cfe2);">
+
+    <!-- En-tête avec bannière -->
+    <VBox spacing="8"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 10;
+                 -fx-padding: 12;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 6, 0, 0, 2);">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="💳" style="-fx-font-size: 20px;"/>
+            <VBox spacing="2">
+                <Label text="PAIEMENT DE LA COMMANDE"
+                       style="-fx-font-weight: bold;
+                              -fx-font-size: 16px;
+                              -fx-text-fill: #2c3e50;"/>
+                <Label fx:id="lblTableInfo"
+                       text="Table X - Commande du JJ/MM/YYYY HH:mm"
+                       style="-fx-font-size: 11px;
+                              -fx-text-fill: #7f8c8d;"/>
+            </VBox>
+        </HBox>
+        <Separator style="-fx-background-color: #dfe6e9;"/>
+    </VBox>
+
+    <!-- Montant total -->
+    <VBox spacing="6"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 10;
+                 -fx-padding: 14;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+        <Label text="MONTANT TOTAL À RÉGLER"
+               style="-fx-font-weight: bold;
+                      -fx-text-fill: #7f8c8d;
+                      -fx-font-size: 11px;"/>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="💰" style="-fx-font-size: 26px;"/>
+            <VBox spacing="2">
+                <Label fx:id="lblMontantTotal" text="0.00 €"
+                       style="-fx-font-size: 26px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #3498db;"/>
+                <Label text="TTC - Taxes incluses"
+                       style="-fx-font-size: 10px;
+                              -fx-text-fill: #95a5a6;"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <!-- Mode de paiement -->
+    <VBox spacing="8"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 10;
+                 -fx-padding: 14;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+        <Label text="CHOISISSEZ VOTRE MODE DE PAIEMENT"
+               style="-fx-font-weight: bold;
+                      -fx-text-fill: #7f8c8d;
+                      -fx-font-size: 11px;"/>
+        <HBox spacing="18" alignment="CENTER">
+            <VBox spacing="6" alignment="CENTER"
+                  style="-fx-padding: 10;
+                         -fx-background-color: #e8f5e8;
+                         -fx-background-radius: 8;">
+                <Label text="💵" style="-fx-font-size: 24px;"/>
+                <RadioButton fx:id="radioEspeces" text="Espèces" selected="true"
+                             onAction="#handleModePaiementChange"
+                             style="-fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox spacing="6" alignment="CENTER"
+                  style="-fx-padding: 10;
+                         -fx-background-color: #e3f2fd;
+                         -fx-background-radius: 8;">
+                <Label text="💳" style="-fx-font-size: 24px;"/>
+                <RadioButton fx:id="radioCarte" text="Carte bancaire"
+                             onAction="#handleModePaiementChange"
+                             style="-fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox spacing="6" alignment="CENTER"
+                  style="-fx-padding: 10;
+                         -fx-background-color: #f3e5f5;
+                         -fx-background-radius: 8;">
+                <Label text="📄" style="-fx-font-size: 24px;"/>
+                <RadioButton fx:id="radioCheque" text="Chèque"
+                             onAction="#handleModePaiementChange"
+                             style="-fx-font-weight: bold;"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <!-- Section montant donné -->
+    <VBox spacing="8"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 10;
+                 -fx-padding: 14;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+        <Label text="MONTANT DONNÉ PAR LE CLIENT"
+               style="-fx-font-weight: bold;
+                      -fx-text-fill: #7f8c8d;
+                      -fx-font-size: 11px;"/>
+
+        <HBox spacing="14" alignment="CENTER_LEFT">
+            <TextField fx:id="txtMontantDonne"
+                       prefWidth="150"
+                       promptText="0.00"
+                       style="-fx-font-size: 16px;
+                              -fx-background-color: #f8f9fa;
+                              -fx-border-color: #3498db;
+                              -fx-border-radius: 8;
+                              -fx-background-radius: 8;
+                              -fx-padding: 8;"/>
+
+            <Button text="CALCULER LA MONNAIE"
+                    onAction="#handleCalculerMonnaie"
+                    style="-fx-background-color: #74b9ff;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 8;
+                           -fx-padding: 8 16;
+                           -fx-cursor: hand;"/>
+
+            <VBox spacing="6">
+                <Label text="VALEURS RAPIDES"
+                       style="-fx-font-weight: bold;
+                              -fx-text-fill: #7f8c8d;
+                              -fx-font-size: 10px;"/>
+                <HBox spacing="8">
+                    <Button text="MONTANT EXACT" onAction="#handleMontantExact"
+                            style="-fx-background-color: #a29bfe;
+                                   -fx-text-fill: white;
+                                   -fx-font-weight: bold;
+                                   -fx-background-radius: 6;
+                                   -fx-padding: 6 12;
+                                   -fx-cursor: hand;"/>
+                    <Button text="50 €" onAction="#handleMontant50"
+                            style="-fx-background-color: #55efc4;
+                                   -fx-text-fill: #2d3436;
+                                   -fx-font-weight: bold;
+                                   -fx-background-radius: 6;
+                                   -fx-padding: 6 12;
+                                   -fx-cursor: hand;"/>
+                    <Button text="100 €" onAction="#handleMontant100"
+                            style="-fx-background-color: #fd79a8;
+                                   -fx-text-fill: white;
+                                   -fx-font-weight: bold;
+                                   -fx-background-radius: 6;
+                                   -fx-padding: 6 12;
+                                   -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <!-- Monnaie à rendre -->
+    <HBox spacing="16" alignment="CENTER"
+          style="-fx-background-color: linear-gradient(to right, #00b09b, #96c93d);
+                 -fx-background-radius: 10;
+                 -fx-padding: 14;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 6, 0, 0, 2);">
+        <Label text="💰" style="-fx-font-size: 26px;"/>
+        <VBox spacing="4">
+            <Label text="MONNAIE À RENDRE"
+                   style="-fx-font-weight: bold;
+                          -fx-text-fill: rgba(255,255,255,0.9);
+                          -fx-font-size: 12px;"/>
+            <Label fx:id="lblMontantRendu" text="0.00 €"
+                   style="-fx-font-size: 24px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Boutons d'action -->
+    <HBox spacing="18" alignment="CENTER" style="-fx-padding: 14 0 0 0;">
+        <Button fx:id="btnValiderPaiement"
+                text="✅ VALIDER LE PAIEMENT"
+                onAction="#handleValiderPaiement"
+                style="-fx-background-color: linear-gradient(to right, #27ae60, #2ecc71);
+                       -fx-text-fill: white;
+                       -fx-font-weight: bold;
+                       -fx-font-size: 14px;
+                       -fx-background-radius: 10;
+                       -fx-padding: 12 30;
+                       -fx-cursor: hand;
+                       -fx-effect: dropshadow(gaussian, rgba(39,174,96,0.4), 6, 0, 0, 3);"
+                prefHeight="44"/>
+
+        <Button text="❌ ANNULER"
+                onAction="#handleAnnuler"
+                style="-fx-background-color: linear-gradient(to right, #e74c3c, #c0392b);
+                       -fx-text-fill: white;
+                       -fx-font-weight: bold;
+                       -fx-font-size: 13px;
+                       -fx-background-radius: 10;
+                       -fx-padding: 12 26;
+                       -fx-cursor: hand;"
+                prefHeight="44"/>
+    </HBox>
+
+    <!-- Instructions -->
+    <VBox spacing="8"
+          style="-fx-background-color: #fff3cd;
+                 -fx-background-radius: 10;
+                 -fx-border-color: #ffc107;
+                 -fx-border-radius: 10;
+                 -fx-border-width: 2;
+                 -fx-padding: 12;">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="💡" style="-fx-font-size: 18px;"/>
+            <Label text="INSTRUCTIONS IMPORTANTES"
+                   style="-fx-font-weight: bold;
+                          -fx-text-fill: #856404;
+                          -fx-font-size: 13px;"/>
+        </HBox>
+
+        <VBox spacing="4" style="-fx-padding: 4 0 0 16;">
+            <HBox spacing="8">
+                <Label text="•" style="-fx-text-fill: #856404; -fx-font-weight: bold;"/>
+                <Label text="Espèces:" style="-fx-font-weight: bold; -fx-text-fill: #856404;"/>
+                <Label text="Entrez le montant donné par le client" style="-fx-text-fill: #856404;"/>
+            </HBox>
+            <HBox spacing="8">
+                <Label text="•" style="-fx-text-fill: #856404; -fx-font-weight: bold;"/>
+                <Label text="Carte/Chèque:" style="-fx-font-weight: bold; -fx-text-fill: #856404;"/>
+                <Label text="Le montant doit être exact" style="-fx-text-fill: #856404;"/>
+            </HBox>
+            <HBox spacing="8">
+                <Label text="•" style="-fx-text-fill: #856404; -fx-font-weight: bold;"/>
+                <Label text="Ticket:" style="-fx-font-weight: bold; -fx-text-fill: #856404;"/>
+                <Label text="Généré automatiquement après validation" style="-fx-text-fill: #856404;"/>
+            </HBox>
+        </VBox>
+    </VBox>
+
+</VBox>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.TablesController"
+            style="-fx-background-color: #f8fafc;">
+
+    <top>
+        <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2); -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="🪑 Gestion des Tables" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1e293b;">
+                    <font>
+                        <Font name="System Bold" size="24"/>
+                    </font>
+                </Label>
+                <Rectangle width="2" height="24" fill="#cbd5e1"/>
+                <Label fx:id="statusLabel" text="Salle prête • Chargement des tables..."
+                       style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Button text="🔄 Actualiser" onAction="#refreshTables"
+                        style="-fx-background-color: linear-gradient(to right, #3b82f6, #2563eb); -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 20; -fx-font-size: 13px;">
+                    <cursor><Cursor fx:constant="HAND"/></cursor>
+                </Button>
+                <Button text="➕ Nouvelle Table" onAction="#addNewTable"
+                        style="-fx-background-color: linear-gradient(to right, #10b981, #059669); -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 20; -fx-font-size: 13px;">
+                    <cursor><Cursor fx:constant="HAND"/></cursor>
+                </Button>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="💡 Cliquez sur une table pour voir les détails"
+                       style="-fx-text-fill: #94a3b8; -fx-font-style: italic; -fx-font-size: 12px;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+                    style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 8;">
+            <GridPane fx:id="tablesGrid" hgap="20" vgap="20" style="-fx-padding: 20;"
+                      alignment="CENTER">
+                <!-- Les cartes de table stylisées seront ajoutées dynamiquement ici -->
+
+                <!-- Exemple de carte statique (à retirer dans la version finale) -->
+                <VBox spacing="8" alignment="CENTER"
+                      style="-fx-background-color: white; -fx-border-color: #10b981; -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(16,185,129,0.15), 8, 0, 0, 3); -fx-padding: 15;"
+                      prefWidth="150" prefHeight="160">
+                    <Label text="🪑" style="-fx-font-size: 30px;"/>
+                    <Label text="Table 1" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                    <Label text="LIBRE" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #047857; -fx-padding: 4 12; -fx-background-color: rgba(16,185,129,0.1); -fx-background-radius: 15;"/>
+                    <HBox spacing="4" alignment="CENTER">
+                        <Label text="👥"/>
+                        <Label text="4 places" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                    </HBox>
+                    <Button text="RÉSERVER"
+                            style="-fx-background-color: linear-gradient(to right, #3b82f6, #2563eb); -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 6 16; -fx-cursor: hand; -fx-font-size: 12px;"/>
+                </VBox>
+
+            </GridPane>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <VBox spacing="12" style="-fx-padding: 15; -fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-width: 1 0 0 0; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, -3, 0);">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="📋" style="-fx-font-size: 16px;"/>
+                <Label text="Légende des statuts"
+                       style="-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #1e293b;"/>
+            </HBox>
+
+            <HBox spacing="25" alignment="CENTER">
+                <VBox spacing="4" alignment="CENTER">
+                    <Circle radius="10" fill="#10b981" stroke="#059669" strokeWidth="1.5"/>
+                    <Label text="LIBRE" style="-fx-font-weight: bold; -fx-text-fill: #047857; -fx-font-size: 12px;"/>
+                </VBox>
+
+                <VBox spacing="4" alignment="CENTER">
+                    <Circle radius="10" fill="#f59e0b" stroke="#d97706" strokeWidth="1.5"/>
+                    <Label text="EN ATTENTE" style="-fx-font-weight: bold; -fx-text-fill: #b45309; -fx-font-size: 12px;"/>
+                </VBox>
+
+                <VBox spacing="4" alignment="CENTER">
+                    <Circle radius="10" fill="#f97316" stroke="#ea580c" strokeWidth="1.5"/>
+                    <Label text="PRÉPARATION" style="-fx-font-weight: bold; -fx-text-fill: #c2410c; -fx-font-size: 12px;"/>
+                </VBox>
+
+                <VBox spacing="4" alignment="CENTER">
+                    <Circle radius="10" fill="#ef4444" stroke="#dc2626" strokeWidth="1.5"/>
+                    <Label text="À PAYER" style="-fx-font-weight: bold; -fx-text-fill: #b91c1c; -fx-font-size: 12px;"/>
+                </VBox>
+
+                <VBox spacing="4" alignment="CENTER">
+                    <Circle radius="10" fill="#94a3b8" stroke="#64748b" strokeWidth="1.5"/>
+                    <Label text="PAYÉE" style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12px;"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="20" alignment="CENTER" style="-fx-padding: 8 0 0 0;">
+                <HBox spacing="6" alignment="CENTER">
+                    <Label text="🪑" style="-fx-font-size: 14px;"/>
+                    <Label text="Table: Place réservée" style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12px;"/>
+                </HBox>
+
+                <HBox spacing="6" alignment="CENTER">
+                    <Label text="📝" style="-fx-font-size: 14px;"/>
+                    <Label text="Modifier: Voir/Modifier" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                </HBox>
+
+                <HBox spacing="6" alignment="CENTER">
+                    <Label text="💰" style="-fx-font-size: 14px;"/>
+                    <Label text="Payer: Commande prête" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>

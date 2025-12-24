@@ -1,0 +1,41 @@
+/* styles.css */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #475569;
+    -fx-font-weight: 700;
+    -fx-font-size: 14px;
+    -fx-padding: 20 25;
+    -fx-border-width: 0;
+    -fx-background-radius: 0;
+}
+
+.nav-button:hover {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #1e293b;
+}
+
+.nav-button:pressed {
+    -fx-background-color: #e2e8f0;
+}
+
+/* Animation pour les cartes */
+@keyframes scale-up {
+    from { -fx-scale-x: 1; -fx-scale-y: 1; }
+    to { -fx-scale-x: 1.03; -fx-scale-y: 1.03; }
+}
+
+.card-scale-up {
+    -fx-animation: scale-up 0.2s ease-out forwards;
+}
+
+/* Styles pour les statistiques */
+.stat-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 2);
+    -fx-padding: 15;
+}
+
+.stat-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0, 0, 4);
+}

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.Cursor?>
+
+<BorderPane fx:id="mainPane"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.MainNavigationController"
+            style="-fx-background-color: #f8fafc;">
+
+    <top>
+        <!-- Header premium avec navigation -->
+        <VBox spacing="0">
+            <!-- Barre supérieure avec logo -->
+            <HBox alignment="CENTER" style="-fx-background-color: linear-gradient(to right, #1e293b, #334155); -fx-padding: 10 20;">
+                <Label text="🍽️" style="-fx-font-size: 20px; -fx-text-fill: white;"/>
+                <Label text="RestManager PRO" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white; -fx-padding: 0 0 0 8;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Session: Admin" style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 12px;"/>
+            </HBox>
+
+            <!-- Navigation horizontale premium -->
+            <HBox spacing="0" style="-fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 6, 0, 0, 1);">
+                <Button text="📋 MENU" onAction="#showMenuView" style="-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 12 20; -fx-border-color: transparent transparent #3b82f6 transparent; -fx-border-width: 0 0 2 0;">
+                    <cursor><Cursor fx:constant="HAND"/></cursor>
+                </Button>
+                <Button text="🪑 TABLES" onAction="#showTablesView" style="-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 12 20; -fx-border-color: transparent transparent #10b981 transparent; -fx-border-width: 0 0 2 0;">
+                    <cursor><Cursor fx:constant="HAND"/></cursor>
+                </Button>
+                <Button text="👨‍🍳 CUISINE" onAction="#showKitchenView" style="-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 12 20; -fx-border-color: transparent transparent #f59e0b transparent; -fx-border-width: 0 0 2 0;">
+                    <cursor><Cursor fx:constant="HAND"/></cursor>
+                </Button>
+                <Button text="💰 CAISSE" onAction="#showCashierView" style="-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 12 20; -fx-border-color: transparent transparent #8b5cf6 transparent; -fx-border-width: 0 0 2 0;">
+                    <cursor><Cursor fx:constant="HAND"/></cursor>
+                </Button>
+                <Region HBox.hgrow="ALWAYS"/>
+                <MenuButton text="≡ MENU" style="-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-padding: 12 20; -fx-font-size: 12px;">
+                    <MenuItem text="Quitter" onAction="#quitApp"/>
+                </MenuButton>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <StackPane>
+            <!-- Contenu principal avec effet de profondeur -->
+            <VBox alignment="CENTER" spacing="30" style="-fx-padding: 30;">
+                <!-- En-tête accueil -->
+                <VBox alignment="CENTER" spacing="6">
+                    <Label text="TABLEAU DE BORD" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1e293b;">
+                        <font>
+                            <Font name="System Bold" size="24"/>
+                        </font>
+                    </Label>
+                    <Label text="Interface de gestion professionnelle" style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+                </VBox>
+
+                <!-- Cartes des fonctionnalités -->
+                <GridPane hgap="20" vgap="20" alignment="CENTER">
+                    <!-- Carte Menu -->
+                    <VBox alignment="CENTER" spacing="12"
+                          style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.1), 12, 0, 0, 5); -fx-border-color: #dbeafe; -fx-border-width: 1.5; -fx-border-radius: 12;"
+                          prefWidth="180" prefHeight="180">
+                        <Label text="📋" style="-fx-font-size: 36px;"/>
+                        <Label text="MENU" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e40af;"/>
+                        <Label text="Gestion de la carte" style="-fx-font-size: 12px; -fx-text-fill: #64748b; -fx-wrap-text: true; -fx-text-alignment: center;"/>
+                        <Button text="Ouvrir" onAction="#showMenuView"
+                                style="-fx-background-color: linear-gradient(to right, #3b82f6, #2563eb); -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 6; -fx-padding: 8 20;">
+                            <cursor><Cursor fx:constant="HAND"/></cursor>
+                        </Button>
+                    </VBox>
+
+                    <!-- Carte Tables -->
+                    <VBox alignment="CENTER" spacing="12"
+                          style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(16,185,129,0.1), 12, 0, 0, 5); -fx-border-color: #d1fae5; -fx-border-width: 1.5; -fx-border-radius: 12;"
+                          prefWidth="180" prefHeight="180" GridPane.columnIndex="1">
+                        <Label text="🪑" style="-fx-font-size: 36px;"/>
+                        <Label text="TABLES" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #047857;"/>
+                        <Label text="Gestion de la salle" style="-fx-font-size: 12px; -fx-text-fill: #64748b; -fx-wrap-text: true; -fx-text-alignment: center;"/>
+                        <Button text="Ouvrir" onAction="#showTablesView"
+                                style="-fx-background-color: linear-gradient(to right, #10b981, #059669); -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 6; -fx-padding: 8 20;">
+                            <cursor><Cursor fx:constant="HAND"/></cursor>
+                        </Button>
+                    </VBox>
+
+                    <!-- Carte Cuisine -->
+                    <VBox alignment="CENTER" spacing="12"
+                          style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(245,158,11,0.1), 12, 0, 0, 5); -fx-border-color: #fef3c7; -fx-border-width: 1.5; -fx-border-radius: 12;"
+                          prefWidth="180" prefHeight="180" GridPane.rowIndex="1">
+                        <Label text="👨‍🍳" style="-fx-font-size: 36px;"/>
+                        <Label text="CUISINE" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #b45309;"/>
+                        <Label text="Préparation commandes" style="-fx-font-size: 12px; -fx-text-fill: #64748b; -fx-wrap-text: true; -fx-text-alignment: center;"/>
+                        <Button text="Ouvrir" onAction="#showKitchenView"
+                                style="-fx-background-color: linear-gradient(to right, #f59e0b, #d97706); -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 6; -fx-padding: 8 20;">
+                            <cursor><Cursor fx:constant="HAND"/></cursor>
+                        </Button>
+                    </VBox>
+
+                    <!-- Carte Caisse -->
+                    <VBox alignment="CENTER" spacing="12"
+                          style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(139,92,246,0.1), 12, 0, 0, 5); -fx-border-color: #f3e8ff; -fx-border-width: 1.5; -fx-border-radius: 12;"
+                          prefWidth="180" prefHeight="180" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                        <Label text="💰" style="-fx-font-size: 36px;"/>
+                        <Label text="CAISSE" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #7c3aed;"/>
+                        <Label text="Transactions et factures" style="-fx-font-size: 12px; -fx-text-fill: #64748b; -fx-wrap-text: true; -fx-text-alignment: center;"/>
+                        <Button text="Ouvrir" onAction="#showCashierView"
+                                style="-fx-background-color: linear-gradient(to right, #8b5cf6, #7c3aed); -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 6; -fx-padding: 8 20;">
+                            <cursor><Cursor fx:constant="HAND"/></cursor>
+                        </Button>
+                    </VBox>
+                </GridPane>
+            </VBox>
+        </StackPane>
+    </center>
+
+    <bottom>
+        <!-- Barre de statut professionnelle -->
+        <HBox spacing="12" alignment="CENTER"
+              style="-fx-background-color: #1e293b; -fx-padding: 8 20;">
+            <HBox spacing="6" alignment="CENTER_LEFT">
+                <Label text="●" style="-fx-text-fill: #10b981; -fx-font-size: 10px;"/>
+                <Label fx:id="lblStatus" text="Système opérationnel"
+                       style="-fx-text-fill: #e2e8f0; -fx-font-size: 12px;"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox spacing="6" alignment="CENTER_RIGHT">
+                <Label text="RestManager PRO v2.1" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+                <Label text="•" style="-fx-text-fill: #475569;"/>
+                <Label text="© 2025 Tous droits réservés" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+            </HBox>
+        </HBox>
+    </bottom>
+
+    <!-- Padding global pour éviter le bord à bord -->
+    <padding>
+        <Insets top="0" right="0" bottom="0" left="0"/>
+    </padding>
+</BorderPane>

@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.shape.Rectangle?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.KitchenController"
+      spacing="20"
+      style="-fx-padding: 20;
+             -fx-background-color: #f0f2f5;
+             -fx-font-family: 'Segoe UI', system-ui, sans-serif;">
+
+    <!-- ===== HEADER PROFESSIONNEL ===== -->
+    <HBox alignment="CENTER_LEFT"
+          style="-fx-padding: 20 25;
+                 -fx-background-color: linear-gradient(to right, #2c3e50, #3498db);
+                 -fx-background-radius: 0 0 16 16;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 25, 0, 0, 5);">
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <!-- Logo/Icon -->
+            <StackPane style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 8;">
+                <Label text="👨‍🍳" style="-fx-font-size: 28px;"/>
+            </StackPane>
+
+            <!-- Titre -->
+            <VBox spacing="4">
+                <Label text="POSTE DE CUISINE"
+                       style="-fx-font-size: 24px;
+                              -fx-font-weight: 700;
+                              -fx-text-fill: white;
+                              -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);"/>
+                <Label text="Gestion des commandes en temps réel"
+                       style="-fx-font-size: 13px;
+                              -fx-text-fill: rgba(255,255,255,0.9);
+                              -fx-font-weight: 400;"/>
+            </VBox>
+        </HBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Statistiques inline -->
+        <HBox spacing="25" alignment="CENTER">
+            <VBox alignment="CENTER" spacing="2">
+                <Label text="📊" style="-fx-font-size: 18px;"/>
+                <Label fx:id="lblTotal" text="0"
+                       style="-fx-font-size: 22px; -fx-font-weight: 800; -fx-text-fill: white;"/>
+                <Label text="Total"
+                       style="-fx-font-size: 11px; -fx-text-fill: rgba(255,255,255,0.8);"/>
+            </VBox>
+
+            <Separator orientation="VERTICAL"
+                       style="-fx-background-color: rgba(255,255,255,0.3); -fx-pref-height: 40;"/>
+
+            <VBox alignment="CENTER" spacing="2">
+                <Label text="⏳" style="-fx-font-size: 18px;"/>
+                <Label fx:id="lblEnAttente" text="0"
+                       style="-fx-font-size: 22px; -fx-font-weight: 800; -fx-text-fill: #ffd166;"/>
+                <Label text="En attente"
+                       style="-fx-font-size: 11px; -fx-text-fill: rgba(255,255,255,0.8);"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="2">
+                <Label text="🔥" style="-fx-font-size: 18px;"/>
+                <Label fx:id="lblEnPreparation" text="0"
+                       style="-fx-font-size: 22px; -fx-font-weight: 800; -fx-text-fill: #ff9e6d;"/>
+                <Label text="En prépa"
+                       style="-fx-font-size: 11px; -fx-text-fill: rgba(255,255,255,0.8);"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="2">
+                <Label text="✅" style="-fx-font-size: 18px;"/>
+                <Label fx:id="lblPretes" text="0"
+                       style="-fx-font-size: 22px; -fx-font-weight: 800; -fx-text-fill: #06d6a0;"/>
+                <Label text="Prêtes"
+                       style="-fx-font-size: 11px; -fx-text-fill: rgba(255,255,255,0.8);"/>
+            </VBox>
+
+            <Separator orientation="VERTICAL"
+                       style="-fx-background-color: rgba(255,255,255,0.3); -fx-pref-height: 40;"/>
+
+            <!-- Bouton refresh -->
+            <Button fx:id="btnRefresh"
+                    onAction="#refreshCommandes"
+                    style="-fx-background-color: rgba(255,255,255,0.15);
+                           -fx-background-radius: 10;
+                           -fx-border-color: rgba(255,255,255,0.3);
+                           -fx-border-radius: 10;
+                           -fx-border-width: 1.5;
+                           -fx-padding: 10 20;
+                           -fx-cursor: hand;
+                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                <graphic>
+                    <HBox spacing="8" alignment="CENTER">
+                        <Label text="🔄" style="-fx-font-size: 15px;"/>
+                        <Label text="Actualiser"
+                               style="-fx-text-fill: white;
+                                      -fx-font-weight: 600;
+                                      -fx-font-size: 13px;"/>
+                    </HBox>
+                </graphic>
+            </Button>
+        </HBox>
+    </HBox>
+
+    <!-- ===== CONTENU PRINCIPAL - LAYOUT HORIZONTAL OPTIMISÉ ===== -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS" style="-fx-padding: 20 20 0 20;">
+
+        <!-- COLONNE GAUCHE (70%) : Liste des commandes -->
+        <VBox spacing="15" prefWidth="900" HBox.hgrow="ALWAYS">
+            <!-- En-tête de la liste -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="📋 Commandes actives"
+                       style="-fx-font-size: 20px; -fx-font-weight: 700; -fx-text-fill: #2c3e50;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblLastUpdate" text="Dernière mise à jour : --:--"
+                       style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px; -fx-font-weight: 500;"/>
+                <Label fx:id="lblTimer" text="--:--:--"
+                       style="-fx-text-fill: #3498db; -fx-font-size: 12px; -fx-font-weight: 600;
+                              -fx-padding: 4 10;
+                              -fx-background-color: #ecf0f1;
+                              -fx-background-radius: 6;"/>
+            </HBox>
+
+            <!-- Légende des statuts -->
+            <HBox spacing="15" alignment="CENTER"
+                  style="-fx-padding: 10 15;
+                         -fx-background-color: white;
+                         -fx-background-radius: 10;
+                         -fx-border-color: #dfe6e9;
+                         -fx-border-radius: 10;
+                         -fx-border-width: 1;">
+
+                <HBox spacing="8" alignment="CENTER">
+                    <Rectangle width="14" height="14"
+                               style="-fx-fill: #ffd166; -fx-stroke: #f59e0b; -fx-stroke-width: 2; -fx-arc-width: 3; -fx-arc-height: 3;"/>
+                    <Label text="EN ATTENTE"
+                           style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px; -fx-font-weight: 600;"/>
+                </HBox>
+
+                <HBox spacing="8" alignment="CENTER">
+                    <Rectangle width="14" height="14"
+                               style="-fx-fill: #ff9e6d; -fx-stroke: #f97316; -fx-stroke-width: 2; -fx-arc-width: 3; -fx-arc-height: 3;"/>
+                    <Label text="EN PRÉPARATION"
+                           style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px; -fx-font-weight: 600;"/>
+                </HBox>
+
+                <HBox spacing="8" alignment="CENTER">
+                    <Rectangle width="14" height="14"
+                               style="-fx-fill: #06d6a0; -fx-stroke: #22c55e; -fx-stroke-width: 2; -fx-arc-width: 3; -fx-arc-height: 3;"/>
+                    <Label text="PRÊTE"
+                           style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px; -fx-font-weight: 600;"/>
+                </HBox>
+            </HBox>
+
+            <!-- Liste des commandes (prend tout l'espace disponible) -->
+            <VBox VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 12;
+                         -fx-border-color: #dfe6e9;
+                         -fx-border-radius: 12;
+                         -fx-border-width: 1;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);">
+                <ListView fx:id="listCommandes"
+                          style="-fx-background-color: transparent;
+                                 -fx-border-color: transparent;
+                                 -fx-padding: 2;"/>
+            </VBox>
+        </VBox>
+
+        <!-- COLONNE DROITE (30%) : Détails et actions -->
+        <VBox spacing="15" prefWidth="400">
+            <!-- Section Détails -->
+            <VBox spacing="12"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 12;
+                         -fx-border-color: #dfe6e9;
+                         -fx-border-radius: 12;
+                         -fx-border-width: 1;
+                         -fx-padding: 20;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);">
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="📄" style="-fx-font-size: 18px;"/>
+                    <VBox spacing="2">
+                        <Label text="Détails de la commande"
+                               style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #2c3e50;"/>
+                        <Label fx:id="lblSelectedCommande" text="Aucune commande sélectionnée"
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+                    </VBox>
+                </HBox>
+
+                <Separator style="-fx-background-color: #ecf0f1;"/>
+
+                <!-- Liste des plats -->
+                <VBox spacing="8" VBox.vgrow="ALWAYS">
+                    <ListView fx:id="listDetailsCommande"
+                              style="-fx-background-color: transparent;
+                                     -fx-border-color: transparent;"/>
+                </VBox>
+
+                <!-- Total -->
+                <HBox style="-fx-background-color: #f8f9fa;
+                             -fx-background-radius: 10;
+                             -fx-padding: 15;"
+                      spacing="8" alignment="CENTER_RIGHT">
+                    <Label text="Total à servir :"
+                           style="-fx-font-size: 15px; -fx-text-fill: #7f8c8d; -fx-font-weight: 600;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblTotalCommande" text="0,00 €"
+                           style="-fx-font-size: 24px;
+                                  -fx-font-weight: 800;
+                                  -fx-text-fill: #3498db;
+                                  -fx-effect: dropshadow(gaussian, rgba(52,152,219,0.3), 2, 0, 0, 1);"/>
+                </HBox>
+            </VBox>
+
+            <!-- Section Actions -->
+            <VBox spacing="15"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 12;
+                         -fx-border-color: #dfe6e9;
+                         -fx-border-radius: 12;
+                         -fx-border-width: 1;
+                         -fx-padding: 20;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);">
+
+                <Label text="⚡ Actions de production"
+                       style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #2c3e50;"/>
+
+                <VBox spacing="10">
+                    <Button fx:id="btnMarquerEnPreparation"
+                            onAction="#marquerEnPreparation"
+                            style="-fx-background-color: linear-gradient(to right, #ff9e6d, #ff7a45);
+                                   -fx-background-radius: 10;
+                                   -fx-padding: 15;
+                                   -fx-cursor: hand;
+                                   -fx-font-size: 14px;
+                                   -fx-font-weight: 700;
+                                   -fx-text-fill: white;
+                                   -fx-effect: dropshadow(gaussian, rgba(255,158,109,0.4), 8, 0, 0, 3);">
+                        <graphic>
+                            <HBox spacing="10" alignment="CENTER">
+                                <Label text="⏳" style="-fx-font-size: 16px;"/>
+                                <Label text="Marquer en préparation"/>
+                            </HBox>
+                        </graphic>
+                    </Button>
+
+                    <Button fx:id="btnMarquerPret"
+                            onAction="#marquerPret"
+                            style="-fx-background-color: linear-gradient(to right, #06d6a0, #00b894);
+                                   -fx-background-radius: 10;
+                                   -fx-padding: 15;
+                                   -fx-cursor: hand;
+                                   -fx-font-size: 14px;
+                                   -fx-font-weight: 700;
+                                   -fx-text-fill: white;
+                                   -fx-effect: dropshadow(gaussian, rgba(6,214,160,0.4), 8, 0, 0, 3);">
+                        <graphic>
+                            <HBox spacing="10" alignment="CENTER">
+                                <Label text="✅" style="-fx-font-size: 16px;"/>
+                                <Label text="Marquer comme prêt"/>
+                            </HBox>
+                        </graphic>
+                    </Button>
+                </VBox>
+
+                <Label text="* Sélectionnez une commande pour activer les actions correspondantes"
+                       style="-fx-text-fill: #95a5a6; -fx-font-size: 11px; -fx-font-style: italic;"/>
+            </VBox>
+        </VBox>
+    </HBox>
+
+    <!-- ===== FOOTER MINIMALISTE ===== -->
+    <HBox style="-fx-padding: 10 20;"
+          spacing="8" alignment="CENTER">
+        <Label text="👨‍🍳 Système de gestion de cuisine"
+               style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="v2.0 • Optimisé pour desktop"
+               style="-fx-text-fill: #bdc3c7; -fx-font-size: 11px;"/>
+    </HBox>
+</VBox>
